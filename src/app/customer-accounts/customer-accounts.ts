@@ -5,16 +5,17 @@ import { AsyncPipe, JsonPipe } from '@angular/common';
 import { AccountModel } from '../models/accountModel';
 import { AccountService } from '../services/account-service';
 import { Observable } from 'rxjs';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
-  imports: [JsonPipe, AsyncPipe],
+  imports: [JsonPipe, AsyncPipe, ReactiveFormsModule],
   selector: 'app-customer-accounts',
   styleUrl: './customer-accounts.css',
   templateUrl: './customer-accounts.html',
 })
 export class CustomerAccounts implements OnInit{
 
-
+  newAccountFormGroup! : FormGroup
   private accountId! :string;
   private customer! :CustomerModel;
 
@@ -22,7 +23,8 @@ export class CustomerAccounts implements OnInit{
 
   constructor(private route: ActivatedRoute,
               private router: Router,
-              private accountService: AccountService){
+              private accountService: AccountService,
+              private fb: FormBuilder){
   }
 
 
@@ -32,8 +34,40 @@ export class CustomerAccounts implements OnInit{
     //this.customer = this.router.getCurrentNavigation()?.extras.state as CustomerModel;
     this.customer = history.state.customer as CustomerModel;
 
+    // initialize the form
+     this.newAccountFormGroup = this.fb.group({
+      type : this.fb.control(null, [Validators.required]),
+      initialBalance : this.fb.control(null, [Validators.required, Validators.min(100)]),
+      overDraft : this.fb.control(1000, [Validators.required, Validators.max(1000)])
+    })
 
+    this.getCustomerAccounts();
+    
+  }
+
+  getCustomerAccounts(){
     this.customerAccounts.set(this.accountService.customerAccounts(this.accountId));
+  }
+
+  handleNewAccount(){
+
+    let type = this.newAccountFormGroup.value.type;
+    let initialBalance = this.newAccountFormGroup.value.initialBalance;
+    let customerId = this.customer.id;
+
+    if(type === "SavingAccount"){
+      this.accountService.saveSavingAccount(customerId, initialBalance).subscribe({
+      next: res => {
+         this.getCustomerAccounts(),
+        alert("The account has been saved successfully")
+      },
+      error: err => {console.log(err)}
+    })
+    }
+
+   
+
+   
   }
 
 
