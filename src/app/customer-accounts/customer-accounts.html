@@ -43,15 +43,101 @@
 
          <!-- Add Account-->
         <div class="col col-md-4">
+            <!--Test-->
+            <div>
+                <div> type : {{newAccountFormGroup.value.type}} </div>
+                <div> initialBalance : {{newAccountFormGroup.value.initialBalance}}</div>
+                <div> overDraft : {{newAccountFormGroup.value.overDraft}}</div>
+            </div>
            <div class="card shadow-sm border-0 m-4">
                 <div class="card-header">
                     Add new Account
                 </div>
                 <div class="card-body">
-                    <form>
-                        <div>
-                            <label > </label>
+                    <form [formGroup]="newAccountFormGroup"
+                        (ngSubmit)="handleNewAccount()">
+
+                    <!-- Account Type -->
+                    <div class="form-check form-check-inline">
+                        <input type="radio"
+                                class="form-check-input"
+                                formControlName="type"
+                                value="SavingAccount">
+                        <label class="form-check-label">Saving Account</label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input type="radio"
+                                class="form-check-input"
+                                formControlName="type"
+                                value="CurrentAccount">
+                        <label class="form-check-label">Current Account</label>
+                    </div>
+
+                    <!-- Initial Balance -->
+                    <div class="mt-3">
+                        <label class="form-label">Initial Balance:</label>
+
+                        <input formControlName="initialBalance"
+                                type="number"
+                                class="form-control"
+                                [class.is-invalid]="newAccountFormGroup.get('initialBalance')?.touched &&
+                                                    newAccountFormGroup.get('initialBalance')?.invalid">
+                    </div>
+
+                    @if (newAccountFormGroup.get('initialBalance')?.touched) {
+
+                        @if (newAccountFormGroup.get('initialBalance')?.hasError('required')) {
+                            <div class="invalid-feedback d-block">
+                                Initial balance is required.
+                            </div>
+                        }
+
+                        @else if (newAccountFormGroup.get('initialBalance')?.hasError('min')) {
+                            <div class="invalid-feedback d-block">
+                                Initial balance must be at least 100 $.
+                            </div>
+                        }
+                    }
+
+                    <!-- Overdraft: Only for Current Account -->
+                    @if (newAccountFormGroup.get('type')?.value === 'CurrentAccount') {
+
+                        <div class="mt-3">
+                            <label class="form-label">Overdraft:</label>
+
+                            <input formControlName="overDraft"
+                                    type="number"
+                                    class="form-control"
+                                    [class.is-invalid]="newAccountFormGroup.get('overDraft')?.touched &&
+                                                        newAccountFormGroup.get('overDraft')?.invalid">
                         </div>
+
+                        @if (newAccountFormGroup.get('overDraft')?.touched) {
+
+                            @if (newAccountFormGroup.get('overDraft')?.hasError('required')) {
+                                <div class="invalid-feedback d-block">
+                                    Overdraft is required.
+                                </div>
+                            }
+
+                            @else if (newAccountFormGroup.get('overDraft')?.hasError('max')) {
+                                <div class="invalid-feedback d-block">
+                                    Overdraft cannot exceed 1000 $.
+                                </div>
+                            }
+                        }
+                    }
+
+                    <!-- Submit -->
+                    <div class="d-grid mt-4">
+                        <button type="submit"
+                                class="btn btn-success btn-lg"
+                                [disabled]="newAccountFormGroup.invalid">
+                            Add account
+                        </button>
+                    </div>
+
                     </form>
                 </div>
 
