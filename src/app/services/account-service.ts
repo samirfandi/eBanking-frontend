@@ -51,6 +51,15 @@ export class AccountService {
     return this.http.get<Array<AccountModel>>(environment.backendHost + "/accounts/customer/"+customerId);
   }
 
+  public saveSavingAccount(customerId: number,initialBalance: number){
+
+    let body = {"initialBalance" : initialBalance, "customerId": customerId};
+
+    return this.http.post(environment.backendHost + "/accounts/addSavingAccount", body);
+
+    
+  }
+
 
 
 }
