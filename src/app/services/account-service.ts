@@ -60,6 +60,22 @@ export class AccountService {
     
   }
 
+  public saveCurrentAccount(customerId: number,initialBalance: number, overDraft: number){
+
+    let body = {"initialBalance" : initialBalance, "customerId": customerId, "overDraft": overDraft};
+
+    return this.http.post(environment.backendHost + "/accounts/addCurrentAccount", body);
+
+  }
+
+  public deleteAccount(accountId: string){
+
+    return this.http.delete(environment.backendHost + "/accounts/"+ accountId);
+
+  }
+
+  
+
 
 
 }
