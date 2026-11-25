@@ -10,7 +10,7 @@
                     <div class="card-body">
                         <table class="table">
                             <thead>
-                                    <th> type</th> <th>balance </th> <th>created at </th> <th>status</th> 
+                                    <th> type</th> <th>balance </th> <th>created at </th> <th>status</th> <th>Id</th>
                             </thead>
                             <tbody>
                                 @if (customerAccounts() | async; as accounts) {
@@ -21,7 +21,17 @@
                                             <td>{{acc.type}}</td>
                                             <td> {{acc.Balance}}</td>
                                             <td> {{acc.createdAt }}</td>
-                                            <td>{{acc.status}}</td>
+                                            <td>{{acc.status}} </td>
+                                            <td>
+                                                 <button class="btn btn-success" (click)="handleAccountOperations()"> 
+                                                    Operations
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button class="btn btn-danger" (click)="handleDeleteAccount(acc.id)"> 
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </td>
                                         </tr>
                                         <!-- CurrentAccount-->
                                         }@else {
@@ -30,6 +40,14 @@
                                             <td> {{acc.Balance}}</td>
                                             <td> {{acc.createdAt }}</td>
                                             <td>{{acc.status}}</td>
+                                            <td>
+                                                <button class="btn btn-danger" (click)="handleDeleteAccount(acc.id)"> 
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                {{acc.id}}
+                                            </td>
                                         </tr>
                                         }   
                                     }
