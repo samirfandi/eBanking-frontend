@@ -32,13 +32,13 @@
                                     <td> {{customer.name}} </td>
                                     <td> {{customer.email}} </td>
                                     <td>
-                                        <button class="btn btn-danger" (click)="handleDeleteCustomer(customer)"> 
-                                            <i class="bi bi-trash"></i>
+                                        <button class="btn btn-success" (click)="handleCustomerAccounts(customer)"> 
+                                            Accounts
                                         </button>
                                     </td>
                                     <td>
-                                        <button class="btn btn-success" (click)="handleCustomerAccounts(customer)"> 
-                                            Accounts
+                                        <button class="btn btn-danger" (click)="handleDeleteCustomer(customer)"> 
+                                            <i class="bi bi-trash"></i>
                                         </button>
                                     </td>
                                 </tr>
