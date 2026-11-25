@@ -15,6 +15,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class CustomerAccounts implements OnInit{
 
+
+
   newAccountFormGroup! : FormGroup
   private accountId! :string;
   private customer! :CustomerModel;
@@ -59,16 +61,38 @@ export class CustomerAccounts implements OnInit{
       this.accountService.saveSavingAccount(customerId, initialBalance).subscribe({
       next: res => {
          this.getCustomerAccounts(),
-        alert("The account has been saved successfully")
+        alert("The saving account has been saved successfully")
       },
       error: err => {console.log(err)}
     })
-    }
-
-   
-
-   
+    }else if(type === "CurrentAccount"){
+      let overDraft = this.newAccountFormGroup.value.overDraft;
+      this.accountService.saveCurrentAccount(customerId,initialBalance,overDraft).subscribe({
+        next: () => {
+          this.getCustomerAccounts(),
+          alert("The current account has been saved successfully")
+        },
+        error: err => {console.log(err)}
+      })
+    }   
   }
+
+  handleDeleteAccount(accountId : string) {
+    this.accountService.deleteAccount(accountId).subscribe({
+      next: () => {
+        this.getCustomerAccounts(),
+        alert("The account has been deleted successfully !")
+      },
+      error : err => {console.log(err)}
+    })
+  }
+
+  
+
+  handleAccountOperations(account: any) {
+    this.router.navigate(['/accounts', account.id]);
+  }
+}
 
 
 
