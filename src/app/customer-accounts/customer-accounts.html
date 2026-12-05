@@ -10,20 +10,18 @@
                     <div class="card-body">
                         <table class="table">
                             <thead>
-                                    <th> type</th> <th>balance </th> <th>created at </th> <th>status</th> <th>Id</th>
+                                    <th> type</th> <th>balance </th> <th>created at </th> <th>status</th> <th>operations</th>
                             </thead>
                             <tbody>
                                 @if (customerAccounts() | async; as accounts) {
                                     @for (acc of accounts; track acc) {
-                                        <!--Saving account-->
-                                        @if (acc.type === 'SavingAccount') {
                                         <tr>
                                             <td>{{acc.type}}</td>
                                             <td> {{acc.Balance}}</td>
                                             <td> {{acc.createdAt }}</td>
                                             <td>{{acc.status}} </td>
                                             <td>
-                                                 <button class="btn btn-success" (click)="handleAccountOperations()"> 
+                                                 <button class="btn btn-success" (click)="handleAccountOperations(acc.id)"> 
                                                     Operations
                                                 </button>
                                             </td>
@@ -33,23 +31,6 @@
                                                 </button>
                                             </td>
                                         </tr>
-                                        <!-- CurrentAccount-->
-                                        }@else {
-                                            <tr>
-                                            <td>{{acc.type}}</td>
-                                            <td> {{acc.Balance}}</td>
-                                            <td> {{acc.createdAt }}</td>
-                                            <td>{{acc.status}}</td>
-                                            <td>
-                                                <button class="btn btn-danger" (click)="handleDeleteAccount(acc.id)"> 
-                                                    <i class="bi bi-trash"></i>
-                                                </button>
-                                            </td>
-                                            <td>
-                                                {{acc.id}}
-                                            </td>
-                                        </tr>
-                                        }   
                                     }
                                 }
                             </tbody>
@@ -62,11 +43,13 @@
          <!-- Add Account-->
         <div class="col col-md-4">
             <!--Test-->
+            <!-- 
             <div>
                 <div> type : {{newAccountFormGroup.value.type}} </div>
                 <div> initialBalance : {{newAccountFormGroup.value.initialBalance}}</div>
                 <div> overDraft : {{newAccountFormGroup.value.overDraft}}</div>
             </div>
+            -->
            <div class="card shadow-sm border-0 m-4">
                 <div class="card-header">
                     Add new Account

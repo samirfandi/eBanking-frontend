@@ -89,8 +89,12 @@ export class CustomerAccounts implements OnInit{
 
   
 
-  handleAccountOperations(account: any) {
-    this.router.navigate(['/accounts', account.id]);
+   handleAccountOperations(accountId:string) {
+    alert("operations");
+    //this.router.navigate(['/accounts']);
+    this.router.navigate(['/accountOperations'], {
+    state: { accountId: accountId }
+  });
   }
 }
 
@@ -98,4 +102,4 @@ export class CustomerAccounts implements OnInit{
 
 
 
-}
+
