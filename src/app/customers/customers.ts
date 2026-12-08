@@ -8,19 +8,40 @@ import { AsyncPipe } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Route, Router } from '@angular/router';
 
+
+
 @Component({
   imports: [JsonPipe, AsyncPipe, ReactiveFormsModule],
   selector: 'app-customers',
   styleUrl: './customers.css',
   templateUrl: './customers.html',
 })
+
+
+/**
+ * Customers component:
+ *
+ * Responsible for displaying, searching, deleting
+ * and navigating between customer-related pages.
+ *
+ * Implements OnInit to initialize the component.
+ */
 export class Customers implements OnInit{
 
 
 
 
   private customers = signal<Observable<Array<CustomerModel>> | undefined>(undefined);
+
+  /**
+   * Dependency Injection using inject():
+   *
+   * Injects HttpClient directly into the class.
+   *
+   * HttpClient is used to communicate with backend APIs.
+  */
   private http = inject(HttpClient);
+
   private errorMessage = signal<string | undefined >(undefined);
   private searchFormGroup! : FormGroup ;
 
@@ -50,7 +71,13 @@ export class Customers implements OnInit{
   }
 
   
-    
+  
+  /**
+   * handleSearchCustomers():
+   *
+   * Searches for customers using the keyword
+   * entered in the search form.
+  */  
   handleSearchCustomers() {
 
     let kw : string = this.searchFormGroup.value.keyword;
